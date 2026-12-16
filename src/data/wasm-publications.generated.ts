@@ -9,7 +9,7 @@ export interface WasmPublication {
 const publications: Record<string, WasmPublication> = {
   benefactor: {
     sourceRepository: "SomeoneIsWorking/benefactor",
-    sourceCommit: "3747857b50e8539b8c1d5e00ca1a0cb59a21928f",
+    sourceCommit: "759a792d1d247dd276e4fc805fb7e87367e4f02b",
     sourceRunId: 34793537255,
   },
   "lf2-port": {
