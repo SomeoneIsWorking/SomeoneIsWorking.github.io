@@ -160,14 +160,14 @@ export const projects: Project[] = [
     status: "In development",
     summary: "A native Linux, macOS and Android port of Little Fighter 2 v2.0a using x86port runtime JIT translation.",
     narrative:
-      "Every mode runs on Linux, though Stage Mode has been shown only through Stage 1-1. The macOS renderer still needs a test on a Mac, and the Android package has had little use on real devices.",
+      "Every mode runs on Linux, though Stage Mode has been shown only through Stage 1-5. The macOS renderer still needs a test on a Mac, and the Android package has had little use on real devices.",
     features: featuresFor("lf2-port"),
     languages: ["C", "C++", "Python", "SDL3", "RmlUi", "SDL GPU", "x86port JIT"],
     github: "https://github.com/SomeoneIsWorking/lf2-port",
     release: {
-      label: "v0.3.0",
+      label: "v0.3.1",
       platforms: "Linux · macOS · Android",
-      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.3.0",
+      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.3.1",
     },
     liveUrl: "/lf2-port/",
     screenshots: [
