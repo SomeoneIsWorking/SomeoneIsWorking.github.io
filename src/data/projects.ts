@@ -83,14 +83,14 @@ export const projects: Project[] = [
     summary:
       "A native PC port of the 1994 Amiga game, combining a hand-written C engine with a maintained 68000 interpreter runtime.",
     narrative:
-      "A native renderer and host systems recover the game beyond its original 320-pixel window. The browser package accepts the player's own disks through first-run setup. v0.5.5 draws with Vulkan where the graphics card supports it, adds working ambient darkness, and keeps the music playing while the title crawl is paused.",
+      "A native renderer and host systems recover the game beyond its original 320-pixel window. The browser package accepts the player's own disks through first-run setup. v0.6.0 adds save states with pictures that work on every screen, rewind, and smoother movement during levels.",
     features: featuresFor("benefactor"),
     languages: ["C", "Python", "CMake", "SDL", "GLSL", "Android"],
     github: "https://github.com/SomeoneIsWorking/benefactor",
     release: {
-      label: "v0.5.5",
+      label: "v0.6.0",
       platforms: "Linux · macOS · Windows · Android",
-      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.5.5",
+      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.6.0",
     },
     liveUrl: "/benefactor/",
     featured: true,
