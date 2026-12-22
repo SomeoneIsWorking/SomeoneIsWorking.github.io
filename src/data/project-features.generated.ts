@@ -12,7 +12,7 @@ const comparisonBaselinesByProject = {
   benefactor:
     "The user-facing baseline is the unmodified 1994 Amiga release under a conventional emulator: 320-pixel presentation, original controls and jump behavior, password flow, floppy timing, and Amiga startup.",
   xmen2:
-    "The baseline is the unmodified 2005 Windows PC release of X-Men Legends II running on Windows or through Wine, with its original Direct3D 8 renderer, PC control defaults, prompts, settings, loading, and save flow. The port's intended differences are Wine-free native execution and a modern native-PC presentation, controller, settings, packaging, and diagnostics experience without changing the game. One deliberate gameplay delta is opt-in: gameplay.extraction_revive (S024), off by default.",
+    "The baseline is the unmodified 2005 Windows PC release of X-Men Legends II running on Windows or through Wine, with its original Direct3D 8 renderer, PC control defaults, prompts, settings, loading, and save flow. The port's intended differences are Wine-free native execution and a modern native-PC presentation, controller, settings, packaging, and diagnostics experience without changing the game. One deliberate gameplay delta is on by default: gameplay.extraction_revive (S024), free unless set to off. Saving adds five rotating autosaves (only on stepping onto an extraction pad), listed in Load Game and announced on screen (S015); retail has no autosave. F8 opens the in-game bug report (S027); the game binds no F8.",
   "lf2-port":
     "The user-facing baseline is the unmodified Windows release of Little Fighter 2 v2.0a running on Windows or through Wine: fixed-resolution 4:3 DirectDraw, original keyboard/joystick configuration, and manual game-file setup.",
   "tomba2-engine":
@@ -22,7 +22,7 @@ const comparisonBaselinesByProject = {
   gears1:
     "retail Xbox 360 Gears in an emulator. User-visible deltas — keyboard and mouse beside the gamepad (S018); a signed-in local profile with working checkpoints (S019); presentation uncapped from the console's 30 Hz to 120 Hz with the game's clock still on the host clock (S013); 1440p by default instead of 720p; no-terminal setup, packaging, and rebinding are not delivered (S002, S018).",
   psxport:
-    "The baseline is the previous native PSX host framework with no usable product CPU executor. The tree now has a Linux x86-64 Lightrec execution path; the intended complete delta remains a dynarec-default Lightrec/native hybrid that executes authenticated user images at runtime and retains the existing native device, rendering, audio, input, HLE, and enhancement owners.",
+    "The baseline is the previous native PSX host framework with no usable product CPU executor. The tree now runs guest code on psxport's own executor (runtime/cpu/guest_executor.): a run-time recompiler on ARM64 and System V x86-64 hosts, the R3000 interpreter elsewhere; the intended complete delta is a native/interpreter hybrid that executes authenticated user images at runtime and retains the existing native device, rendering, audio, input, HLE, and enhancement owners.",
   lucent:
     "The baseline is each native application independently reimplementing logging, configuration, user-data paths, local HTTP transport, safe archive import, and touch routing. Lucent provides those title-neutral runtime capabilities once, with bounded behavior and tested ownership boundaries.",
   alchemy:
@@ -34,17 +34,17 @@ const comparisonBaselinesByProject = {
   "node-gtk-vte":
     "The baseline is writing and maintaining a compiled native addon, or embedding a browser terminal, to place a remotely driven terminal inside a Linux desktop UI. node-gtk-vte exposes GTK 3, VTE 2.91, and GObject directly to Bun through FFI, including the widget, byte transport, composition, and lifetime seams applications need.",
   "re-harness":
-    "The baseline is duplicated user-maintained instructions, skills, and command-line tools scattered across individual agent homes and project copies. re-harness makes one portable repository the authority, installs relative discovery links for supported agents, and verifies both successful and refused behavior.",
+    "Before this repo, instructions, skills and tools were copied into each agent home and project and drifted. Now one checkout is the authority and every agent home links to it.",
   "wails-dbman":
     "The baseline is switching between separate vendor-specific database clients and rebuilding connection, query, object-inspection, and workspace context for each engine. DBMan intends one native desktop workbench for SQL Server, PostgreSQL, and MySQL with persistent connections, tabs, exploration, editing, results, and search.",
   "wails-cast":
-    "The baseline is manually combining local media browsing, download/extraction tools, transcoding, subtitle utilities, and a separate Chromecast controller. Wails Cast intends one desktop workflow for library management, media preparation, subtitles, casting, durable background work, and authenticated companion control.",
+    "The baseline is manually combining local media browsing, download/extraction tools, transcoding, subtitle utilities, and a separate Chromecast controller. Frog Cast intends one desktop workflow for library management, media preparation, subtitles, casting, durable background work, and authenticated companion control.",
   "wails-cast-remote":
     "The baseline is returning to the Wails Cast desktop for every library, track-selection, subtitle, and transport action. WailsCast Remote intends the same authenticated workflow from Android and iOS, including discovery, pre-play choices, live controls, subtitle translation, and synchronized settings.",
   "fedora-kde-steamdeck":
     "The baseline is a stock Fedora KDE desktop session where Steam and Gamescope are launched and exited manually. This project intends a reversible SteamOS-like session choice that enters fullscreen Steam Gamepad UI, logs the run, returns cleanly to Plasma, and can be completely uninstalled.",
   prismlauncher:
-    "The comparison baseline is upstream Prism Launcher at this fork's imported upstream checkpoint (3d01e09fc). S003-S006 add automatic local-network instance import, while S011 changes the selected-instance desktop shortcut workflow. The other state items describe retained upstream launcher capabilities whose current evidence is tracked independently. S012 and S013 add fork-specific maintenance and an optional native-package migration path. S014 tracks the fork's release packages across Linux and Apple Silicon macOS. S015 adds LAN updates for an existing instance in addition to creating a copy.",
+    "The comparison baseline is upstream Prism Launcher at this fork's imported upstream checkpoint (3d01e09fc). S003-S006 add automatic local-network instance import, while S011 changes the selected-instance desktop shortcut workflow. The other state items describe retained upstream launcher capabilities whose current evidence is tracked independently. S012 and S013 add fork-specific maintenance and an optional native-package migration path. S014 tracks the fork's release packages across Linux and Apple Silicon macOS. S015 adds LAN updates for an existing instance in addition to creating a copy. S016-S020 add a full-screen controller interface, booted and played from Painted Wall.",
   "minecraft-supermarket":
     "The previous milestone-customer-delivery-fixed Supermarket modpack release, which generated a smaller market settlement with checkout and delivery play but did not yet place the expanded city inside a surrounding sakura forest or provide the current full-height shelving and raised angled produce displays. Vanilla Minecraft supplies none of the supermarket gameplay.",
 } as const satisfies Record<string, string>;
@@ -105,7 +105,7 @@ const featuresByProject = {
     {
       sourceId: "S010",
       label:
-        "Faithful, native software, and Vulkan renderers provide selectable lighting and shadow effects",
+        "Faithful, software, and hardware renderers provide selectable lighting and shadow effects",
       state: "partial",
     },
     {
@@ -148,12 +148,12 @@ const featuresByProject = {
     {
       sourceId: "S018",
       label: "Player-facing save slots provide names, timestamps, and screenshot previews",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S019",
       label: "Hold-to-rewind restores recent states from a bounded history",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S020",
@@ -281,7 +281,7 @@ const featuresByProject = {
     },
     {
       sourceId: "S008",
-      label: "Port-owned RmlUi settings and input-binding surface",
+      label: "Port settings and input bindings in the game's own Options",
       state: "partial",
     },
     {
@@ -342,7 +342,7 @@ const featuresByProject = {
     {
       sourceId: "S022",
       label: "Native Windows host package and CI release",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S023",
@@ -362,7 +362,18 @@ const featuresByProject = {
     {
       sourceId: "S025",
       label: "Touch menus drawn in the game's own art and style",
-      state: "missing",
+      state: "verified",
+    },
+    {
+      sourceId: "S026",
+      label: "Friends added by code from the game's own online menu",
+      state: "verified",
+    },
+    {
+      sourceId: "S027",
+      label:
+        "In-game bug report: F8 holds the game and saves the player's words with the frame, run and save",
+      state: "partial",
     },
   ],
   "lf2-port": [
@@ -435,8 +446,9 @@ const featuresByProject = {
     },
     {
       sourceId: "S014",
-      label: "Custom LAN multiplayer supports remote player inputs",
-      state: "missing",
+      label:
+        "Custom LAN multiplayer supports remote player inputs, on every interface including virtual LANs (ZeroTier, Tailscale)",
+      state: "partial",
     },
     {
       sourceId: "S015",
@@ -479,13 +491,19 @@ const featuresByProject = {
     {
       sourceId: "S022",
       label:
-        "Internet multiplayer discovers sessions through Firebase and carries gameplay peer-to-peer",
-      state: "missing",
+        "Internet multiplayer joins by ZeroTier code through the embedded Lucent ZeroTier node, with no install or account; play by code always works, and Lucent discovery (Nostr, a self-hosted lobby, Firebase) lists open sessions",
+      state: "partial",
     },
     {
       sourceId: "S023",
       label: "Rollback netplay restores and resimulates exact game state",
-      state: "missing",
+      state: "partial",
+    },
+    {
+      sourceId: "S024",
+      label:
+        "The port menu is drawn in LF2's own look, with settings grouped into pages, for keyboard, controller, mouse and touch",
+      state: "partial",
     },
   ],
   "tomba2-engine": [
@@ -542,7 +560,7 @@ const featuresByProject = {
     {
       sourceId: "S011",
       label: "Tomba! 1 true widescreen works in the actual product",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S012",
@@ -562,7 +580,7 @@ const featuresByProject = {
     {
       sourceId: "S015",
       label: "Tomba! 2 saves, reloads and survives a full restart",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S016",
@@ -607,11 +625,63 @@ const featuresByProject = {
     {
       sourceId: "S024",
       label: "Tomba! 1 loads complete without loading-only waits or presentation",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S025",
       label: "Tomba! 2 files in-app bug reports (B key) with a replayable reproduction",
+      state: "partial",
+    },
+    {
+      sourceId: "S026",
+      label: "Tomba runs through psxport's multi-title host and in-window picker",
+      state: "partial",
+    },
+    {
+      sourceId: "S027",
+      label:
+        'Tomba! 2 pit void-out mod: a pit falls "into the pit like normal then void out instead of game over" (setting, default off)',
+      state: "verified",
+    },
+    {
+      sourceId: "S028",
+      label: "Tomba! 2 autosave and title Continue",
+      state: "verified",
+    },
+    {
+      sourceId: "S029",
+      label: "Tomba! 2 better water (setting, default off)",
+      state: "partial",
+    },
+    {
+      sourceId: "S030",
+      label: "Tomba! 2 better fire (setting, default off)",
+      state: "partial",
+    },
+    {
+      sourceId: "S031",
+      label: "Tomba! 2's own pause menu and Options pages carry the port's rows",
+      state: "partial",
+    },
+    {
+      sourceId: "S032",
+      label: "Tomba! 2 boss fights you fight (setting, default off)",
+      state: "verified",
+    },
+    {
+      sourceId: "S034",
+      label: "Tomba! 2 downward and diagonal-down attacks (setting, default off)",
+      state: "verified",
+    },
+    {
+      sourceId: "S035",
+      label: "Tomba! 2's own settings menu, with a page per topic (`assets/menu/`)",
+      state: "partial",
+    },
+    {
+      sourceId: "S036",
+      label:
+        "Tomba! 2 abilities chosen per action from the suits found (plan 0063, default As worn)",
       state: "partial",
     },
   ],
@@ -649,7 +719,7 @@ const featuresByProject = {
       sourceId: "S019",
       label:
         "Widescreen anchors the UI: edge HUD elements sit at the widened edges or safe area, centred elements stay centred, nothing stretches",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S006",
@@ -700,7 +770,7 @@ const featuresByProject = {
     {
       sourceId: "S015",
       label:
-        "All 27 native override registrations install by runtime image identity and all 15 original-body calls execute through the dynarec",
+        "Every native override registration installs by runtime image identity and every original-body call executes through the dynarec",
       state: "partial",
     },
     {
@@ -712,7 +782,7 @@ const featuresByProject = {
       sourceId: "S017",
       label:
         "Every static product path is deleted before dynarec implementation and mechanically excluded",
-      state: "verified",
+      state: "partial",
     },
     {
       sourceId: "S018",
@@ -731,6 +801,16 @@ const featuresByProject = {
       label:
         "A whole-machine save state restores into any session (other minigame, menu, same match) with image identity, generations and native keys matching the restored RAM",
       state: "verified",
+    },
+    {
+      sourceId: "S022",
+      label: "Start skips every screen the player does not control",
+      state: "partial",
+    },
+    {
+      sourceId: "S023",
+      label: "Autosave on hub transitions and a leading Continue",
+      state: "missing",
     },
   ],
   gears1: [
@@ -848,7 +928,7 @@ const featuresByProject = {
   psxport: [
     {
       sourceId: "S012",
-      label: "Per-`Core` dynarec-default Lightrec backend",
+      label: "Per-`Core` guest executor (recompiler, interpreter as reference)",
       state: "partial",
     },
     {
@@ -868,7 +948,7 @@ const featuresByProject = {
     },
     {
       sourceId: "S016",
-      label: "Product path excludes offline guest generation and unbounded interpreter modes",
+      label: "Product path excludes offline guest generation and engine choices",
       state: "verified",
     },
     {
@@ -888,13 +968,13 @@ const featuresByProject = {
     },
     {
       sourceId: "S020",
-      label: "Native rendering and title-owned enhancements",
+      label: "Record rendering and title-owned enhancements",
       state: "partial",
     },
     {
       sourceId: "S021",
       label: "Portable desktop and Android delivery",
-      state: "missing",
+      state: "partial",
     },
     {
       sourceId: "S022",
@@ -904,7 +984,7 @@ const featuresByProject = {
     {
       sourceId: "S023",
       label:
-        "Whole-machine save states (title-neutral; a title adds native state via `GameRuntime::nativeState(Core &)`, and adopts RAM-derived state in `NativeStatePort::restored` after every section is restored)",
+        "Whole-machine save states (title-neutral; a title adds native state via `GameRuntime::nativeState(Core &)`, and adopts RAM-derived state in `NativeStatePort::restored` after every section is restored; a frame driver whose `ResumableGuestCall` spans steps saves it with `ResumableGuestCall::save`)",
       state: "verified",
     },
     {
@@ -912,6 +992,12 @@ const featuresByProject = {
       label:
         "In-app bug report (B key: freeze, present shot + GPU device render of the same frame, pad recording + start card, replay command, RmlUi form)",
       state: "partial",
+    },
+    {
+      sourceId: "S025",
+      label:
+        "Online input netplay for multi-pad titles (`docs/plans/online-netplay.md`: deterministic stepping, per-frame savestates, pads at the input boundary, rollback or lockstep over any IP path)",
+      state: "missing",
     },
   ],
   lucent: [
@@ -961,7 +1047,7 @@ const featuresByProject = {
       sourceId: "S010",
       label:
         "Native CMake and CTest verification runs on supported desktop hosts without game assets",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S011",
@@ -978,6 +1064,40 @@ const featuresByProject = {
       label:
         "Linux applications stage immutable binary backing files asynchronously with bounded lifetime storage",
       state: "verified",
+    },
+    {
+      sourceId: "S014",
+      label:
+        "Programs measure their cost in units host load does not move: per-thread instructions or CPU time, summed across handoff threads, with count percentiles",
+      state: "verified",
+    },
+    {
+      sourceId: "S015",
+      label:
+        "Two players connect by a pasted code over direct UDP: STUN, NAT-PMP, UPnP, a reply code and hole punching, then an authenticated handshake and reliable link",
+      state: "verified",
+    },
+    {
+      sourceId: "S016",
+      label:
+        "Embedded ZeroTier joins a controller-less ad-hoc network in-process and connects players whose direct paths fail",
+      state: "partial",
+    },
+    {
+      sourceId: "S017",
+      label:
+        "Lobbies are published and listed on Nostr relays, with a self-hosted lobby and Firebase as config changes away",
+      state: "partial",
+    },
+    {
+      sourceId: "S018",
+      label: "One title-neutral rollback engine runs a game's session over the transport",
+      state: "partial",
+    },
+    {
+      sourceId: "S019",
+      label: "Browser builds connect over WebRTC data channels",
+      state: "missing",
     },
   ],
   alchemy: [
@@ -1276,36 +1396,31 @@ const featuresByProject = {
     },
     {
       sourceId: "S005",
-      label: "Reusable CLIs have canonical implementations and stable compatibility entry points",
+      label: "Reusable CLIs have one implementation under `tools/`, linked from skill packages",
       state: "verified",
     },
     {
       sourceId: "S006",
       label:
-        "Codex, Claude, and generic agent homes converge instructions, skills, and tools through safe relative links",
+        "Codex, Claude, and generic agent homes converge instructions, skills, and tools through relative links",
       state: "verified",
     },
     {
       sourceId: "S007",
-      label: "The shared tools and installer have positive and negative verification controls",
+      label: "Project records state their own progress and a commit hook checks them",
       state: "verified",
     },
     {
       sourceId: "S008",
       label:
-        "Global project guidance requires every maintained project and catalogue to expose a complete stateful intended-feature inventory",
-      state: "verified",
+        "C++ projects build against one shared library store with declared, locked dependencies (`tools/cpp_build.py`)",
+      state: "partial",
     },
     {
       sourceId: "S009",
-      label: "Hosted CI exercises the portable repository on every applicable platform",
-      state: "verified",
-    },
-    {
-      sourceId: "S010",
       label:
-        "Bounded jobs fan out to a free LLM worker in isolated worktrees and are accepted only by a scripted gate, under a machine-wide slot cap",
-      state: "partial",
+        "clang-tidy repeats a file's check only when something it reads changed (`tools/tidy_cache.py`)",
+      state: "verified",
     },
   ],
   "wails-dbman": [
@@ -1463,6 +1578,18 @@ const featuresByProject = {
       sourceId: "S017",
       label:
         "Remote API access is authenticated by token and advertised only through the configured scope",
+      state: "partial",
+    },
+    {
+      sourceId: "S018",
+      label:
+        "A headless instance runs as a systemd user service and serves remote clients with no window",
+      state: "partial",
+    },
+    {
+      sourceId: "S019",
+      label:
+        "Frog Cast Remote (Android) browses the library, extracts web page streams in its WebView, casts, and controls playback, tracks, volume and recast",
       state: "partial",
     },
   ],
@@ -1632,12 +1759,36 @@ const featuresByProject = {
     {
       sourceId: "S014",
       label: "Fork releases provide a Linux AppImage, Flatpak, and native macOS arm64 app",
-      state: "verified",
+      state: "partial",
     },
     {
       sourceId: "S015",
       label:
         "A recipient can update an existing stopped local instance from a LAN instance while preserving local player data",
+      state: "verified",
+    },
+    {
+      sourceId: "S016",
+      label:
+        "`--gamepad` shows a full-screen instance shelf driven by a controller, dialogs included",
+      state: "verified",
+    },
+    {
+      sourceId: "S017",
+      label:
+        "A controller boots an instance from the controller interface, which returns when the game exits",
+      state: "verified",
+    },
+    {
+      sourceId: "S018",
+      label:
+        "The controller interface is installed on Fedora and the Ally and listed in Painted Wall",
+      state: "verified",
+    },
+    {
+      sourceId: "S020",
+      label:
+        "From Painted Wall a controller plays in game and quits through the game's own menu back to the shelf",
       state: "verified",
     },
   ],
@@ -1732,17 +1883,17 @@ const featuresByProject = {
     {
       sourceId: "S018",
       label: "A connected southern business district expands the generated city",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S019",
       label: "The pack offers obtainable, usable cars and bicycles",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S020",
       label: "City businesses have furnished, stocked interiors including real coffee",
-      state: "partial",
+      state: "verified",
     },
     {
       sourceId: "S021",
