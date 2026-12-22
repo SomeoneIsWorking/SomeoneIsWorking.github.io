@@ -131,7 +131,8 @@ const featuresByProject = {
     },
     {
       sourceId: "S015",
-      label: "Skip intro, unlock all levels, and reduced/disabled fall damage are configurable",
+      label:
+        "Skip intro is an option; skipping a level, invincibility, reduced or no fall damage and unlocking all levels are on one CHEATS page",
       state: "partial",
     },
     {
@@ -241,6 +242,12 @@ const featuresByProject = {
       sourceId: "S035",
       label: "Every shipped platform presents an authored app icon instead of a placeholder",
       state: "verified",
+    },
+    {
+      sourceId: "S036",
+      label:
+        "RecompLauncher sets the game up from the player's three disks, shows its options and keeps its saves",
+      state: "partial",
     },
   ],
   xmen2: [
@@ -491,7 +498,7 @@ const featuresByProject = {
     {
       sourceId: "S022",
       label:
-        "Internet multiplayer joins by ZeroTier code through the embedded Lucent ZeroTier node, with no install or account; play by code always works, and Lucent discovery (Nostr, a self-hosted lobby, Firebase) lists open sessions",
+        "Internet multiplayer joins by one code with no install or account: public relays carry the friend's reply and list open sessions, and the two play over a direct encrypted path",
       state: "partial",
     },
     {
@@ -503,6 +510,16 @@ const featuresByProject = {
       sourceId: "S024",
       label:
         "The port menu is drawn in LF2's own look, with settings grouped into pages, for keyboard, controller, mouse and touch",
+      state: "partial",
+    },
+    {
+      sourceId: "S025",
+      label: "RecompLauncher installs the port, sets it up from the player's copy and starts it",
+      state: "partial",
+    },
+    {
+      sourceId: "S026",
+      label: "A portable Windows x86-64 build runs the same native/JIT game",
       state: "partial",
     },
   ],
@@ -1098,6 +1115,12 @@ const featuresByProject = {
       sourceId: "S019",
       label: "Browser builds connect over WebRTC data channels",
       state: "missing",
+    },
+    {
+      sourceId: "S020",
+      label:
+        "Two players meet from one code, the friend's reply carried to the host by public Nostr relays that can neither read nor forge it",
+      state: "partial",
     },
   ],
   alchemy: [
