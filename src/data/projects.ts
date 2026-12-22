@@ -88,9 +88,9 @@ export const projects: Project[] = [
     languages: ["C", "Python", "CMake", "SDL", "GLSL", "Android"],
     github: "https://github.com/SomeoneIsWorking/benefactor",
     release: {
-      label: "v0.6.3",
+      label: "v0.6.4",
       platforms: "Linux · macOS · Windows · Android",
-      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.6.3",
+      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.6.4",
     },
     liveUrl: "/benefactor/",
     featured: true,
