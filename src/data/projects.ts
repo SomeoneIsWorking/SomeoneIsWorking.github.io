@@ -158,16 +158,16 @@ export const projects: Project[] = [
     eyebrow: "Little Fighter 2, native",
     category: "Native game ports",
     status: "In development",
-    summary: "A native Linux port of Little Fighter 2 v2.0a using x86port runtime JIT translation.",
+    summary: "A native Linux, macOS and Android port of Little Fighter 2 v2.0a using x86port runtime JIT translation.",
     narrative:
-      "The macOS renderer needs a user re-test, physical controller hot-plug remains unverified, and the implemented Android path is not yet a qualified release.",
+      "Every mode runs on Linux, though Stage Mode has been shown only through Stage 1-1. The macOS renderer still needs a test on a Mac, and the Android package has had little use on real devices.",
     features: featuresFor("lf2-port"),
     languages: ["C", "C++", "Python", "SDL3", "RmlUi", "SDL GPU", "x86port JIT"],
     github: "https://github.com/SomeoneIsWorking/lf2-port",
     release: {
-      label: "v0.1.10 pre-release",
+      label: "v0.3.0",
       platforms: "Linux · macOS · Android",
-      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.1.10",
+      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.3.0",
     },
     liveUrl: "/lf2-port/",
     screenshots: [
@@ -178,8 +178,8 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/lf2-port/controls-menu.png",
-        alt: "Little Fighter 2 persistent input binding controls",
-        caption: "Keyboard and controller binding interface.",
+        alt: "The Controls page of the port menu, drawn in the game's own look",
+        caption: "The port menu's Controls page.",
       },
     ],
   },
