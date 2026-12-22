@@ -167,7 +167,7 @@ export const projects: Project[] = [
     release: {
       label: "v0.4.0",
       platforms: "Linux · macOS · Android",
-      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.4.0",
+      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.4.1",
     },
     liveUrl: "/lf2-port/",
     screenshots: [
