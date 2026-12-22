@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Benefactor</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <style>
       :root {
         color-scheme: dark;
@@ -31,6 +32,9 @@
         height: auto;
         image-rendering: crisp-edges;
         image-rendering: pixelated;
+      }
+      #canvas.game {
+        aspect-ratio: 16 / 9;
       }
       /* The setup screen is drawn inside the canvas, so this line only reports
          what the canvas cannot: a failed picker, a missing WebGL context, or a

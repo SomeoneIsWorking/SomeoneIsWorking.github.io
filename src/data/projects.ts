@@ -83,14 +83,14 @@ export const projects: Project[] = [
     summary:
       "A native PC port of the 1994 Amiga game, combining a hand-written C engine with a maintained 68000 interpreter runtime.",
     narrative:
-      "A native renderer and host systems recover the game beyond its original 320-pixel window. The browser package accepts the player's own disks through first-run setup. v0.3.0 names the build's version in the pause panel, checks GitHub Releases for a newer one, and makes the on-screen controls legible with a held highlight plus turbo and free-camera buttons.",
+      "A native renderer and host systems recover the game beyond its original 320-pixel window. The browser package accepts the player's own disks through first-run setup. v0.5.4 starts with the wide picture and drop shadows on, removes a thin line that could cross the screen, and lets Space skip the level-complete banner.",
     features: featuresFor("benefactor"),
     languages: ["C", "Python", "CMake", "SDL", "GLSL", "Android"],
     github: "https://github.com/SomeoneIsWorking/benefactor",
     release: {
-      label: "v0.3.0",
+      label: "v0.5.4",
       platforms: "Linux · macOS · Windows · Android",
-      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.3.0",
+      url: "https://github.com/SomeoneIsWorking/benefactor/releases/tag/v0.5.4",
     },
     liveUrl: "/benefactor/",
     featured: true,
