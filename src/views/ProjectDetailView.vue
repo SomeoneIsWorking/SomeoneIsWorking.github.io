@@ -32,6 +32,12 @@ const comparisonBaseline = computed(() =>
 const browserPublication = computed(() =>
   project.value ? wasmPublicationFor(project.value.slug) : undefined,
 );
+const browserPublicationUrl = computed(() => {
+  const made = browserPublication.value;
+  if (!made) return undefined;
+  const source = made.sourceRunId ? `actions/runs/${made.sourceRunId}` : `commit/${made.sourceCommit}`;
+  return `https://github.com/${made.sourceRepository}/${source}`;
+});
 
 const featureStateLabels: Record<ProjectFeatureState, string> = {
   verified: "Verified",
@@ -88,7 +94,7 @@ const featureStateLabels: Record<ProjectFeatureState, string> = {
         <div v-if="browserPublication" class="release-publication">
           <span>Latest browser package</span>
           <a
-            :href="`https://github.com/${browserPublication.sourceRepository}/actions/runs/${browserPublication.sourceRunId}`"
+            :href="browserPublicationUrl"
             target="_blank"
             rel="noreferrer"
             >{{ browserPublication.sourceCommit.slice(0, 12) }}

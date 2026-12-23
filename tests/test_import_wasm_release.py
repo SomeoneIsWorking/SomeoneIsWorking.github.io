@@ -96,6 +96,15 @@ class ImportWasmReleaseTest(unittest.TestCase):
         self.assertNotIn(SOURCE_SHA, summary)
         self.assertEqual(summary, render(self.root))
 
+    def test_a_package_its_maintainer_built_names_no_run(self) -> None:
+        artifact = self.make_tar("release.tar", {"index.html": b"<html></html>", "app.wasm": b"\0asm"})
+        import_release(artifact, "example", SOURCE_REPO, SOURCE_SHA, None, self.root)
+        summary = render(self.root)
+        self.assertIn(SOURCE_SHA, summary)
+        self.assertNotIn("sourceRunId:", summary)
+        with self.assertRaisesRegex(ValueError, "run ID"):
+            import_release(artifact, "example", SOURCE_REPO, SOURCE_SHA, 0, self.root)
+
     def test_bad_publication_elsewhere_refuses_import(self) -> None:
         existing = self.root / "public" / "other"
         existing.mkdir()

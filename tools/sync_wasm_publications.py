@@ -16,19 +16,19 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 
 
 def validate_publication(path: Path, data: object) -> dict[str, str | int]:
-    if not isinstance(data, dict) or set(data) != {
-        "publisher", "sourceRepository", "sourceCommit", "sourceRunId"
+    if not isinstance(data, dict) or set(data) - {"sourceRunId"} != {
+        "publisher", "sourceRepository", "sourceCommit"
     }:
         raise ValueError(f"{path}: invalid publication fields")
     repository = data["sourceRepository"]
     commit = data["sourceCommit"]
-    run_id = data["sourceRunId"]
     if data["publisher"] != "pages":
         raise ValueError(f"{path}: publisher must be pages")
     if not isinstance(repository, str) or not REPOSITORY.fullmatch(repository):
         raise ValueError(f"{path}: invalid source repository")
     if not isinstance(commit, str) or not SHA.fullmatch(commit):
         raise ValueError(f"{path}: invalid source commit")
+    run_id = data.get("sourceRunId", 1)  # absent when its maintainer built it, not CI
     if type(run_id) is not int or run_id <= 0:
         raise ValueError(f"{path}: invalid source run ID")
     return data
@@ -56,7 +56,7 @@ def render(root: Path, replacement: tuple[str, dict[str, str | int]] | None = No
         "export interface WasmPublication {",
         "  sourceRepository: string;",
         "  sourceCommit: string;",
-        "  sourceRunId: number;",
+        "  sourceRunId?: number;",
         "}",
         "",
         "const publications: Record<string, WasmPublication> = {",
@@ -68,10 +68,11 @@ def render(root: Path, replacement: tuple[str, dict[str, str | int]] | None = No
                 f"  {key}: {{",
                 f"    sourceRepository: {json.dumps(publication['sourceRepository'])},",
                 f"    sourceCommit: {json.dumps(publication['sourceCommit'])},",
-                f"    sourceRunId: {publication['sourceRunId']},",
-                "  },",
             ]
         )
+        if "sourceRunId" in publication:
+            lines.append(f"    sourceRunId: {publication['sourceRunId']},")
+        lines.append("  },")
     lines.extend(
         [
             "};",

@@ -2,7 +2,7 @@
 
 This repository is the single deployment owner for the portfolio and every project WebAssembly site
 (release rules: the `release` skill). Projects build and verify asset-free browser packages in their
-own repositories; their CI uploads a normal artifact. This repository imports the reviewed package
+own repositories, in CI or on the maintainer's computer. This repository imports the reviewed package
 under `public/<project-slug>/`, and its `main` deployment workflow publishes that route.
 
 For a project release, update its canonical `docs/project-state.md` first. Then, in this repository:
@@ -13,11 +13,11 @@ For a project release, update its canonical `docs/project-state.md` first. Then,
    commit the generated `src/data/project-features.generated.ts`. Add a new project to
    `PROJECT_PATHS` when its first release makes it part of the catalogue.
 3. For a WASM release, inspect the source artifact's file list and provenance, confirm the producer's
-   asset-free gate, then import it with the source repository, full commit SHA, and successful CI run ID:
+   asset-free gate, then import it with the source repository, full commit SHA, and the CI run ID when CI built it:
 
    ```sh
    python3 tools/import_wasm_release.py --slug PROJECT --artifact ARTIFACT \
-     --source-repo OWNER/REPO --source-sha COMMIT_SHA --run-id RUN_ID
+     --source-repo OWNER/REPO --source-sha COMMIT_SHA [--run-id RUN_ID]
    ```
 
    The importer replaces the complete route, including old files, and writes `publication.json` so

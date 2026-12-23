@@ -113,13 +113,13 @@ def populate_stage(source: Path, stage: Path, entries: list[tuple[Path, int]]) -
 
 
 def import_release(
-    source: Path, slug: str, source_repo: str, source_sha: str, run_id: int, root: Path = ROOT
+    source: Path, slug: str, source_repo: str, source_sha: str, run_id: int | None, root: Path = ROOT
 ) -> int:
     if not slug or any(character not in "abcdefghijklmnopqrstuvwxyz0123456789-" for character in slug):
         raise ValueError(f"invalid project slug: {slug!r}")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", source_repo):
         raise ValueError(f"invalid source repository: {source_repo!r}")
-    if not re.fullmatch(r"[0-9a-f]{40}", source_sha) or run_id <= 0:
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha) or (run_id is not None and run_id <= 0):
         raise ValueError("source SHA must be a full lowercase commit ID and run ID must be positive")
     source = source.resolve(strict=True)
     public = root / "public" / slug
@@ -133,8 +133,9 @@ def import_release(
         "publisher": "pages",
         "sourceRepository": source_repo,
         "sourceCommit": source_sha,
-        "sourceRunId": run_id,
     }
+    if run_id is not None:
+        publication["sourceRunId"] = run_id
     summary = render_publications(root, (slug, publication))
     populate_stage(source, stage, entries)
     (stage / "publication.json").write_text(
@@ -170,7 +171,7 @@ def main() -> int:
     parser.add_argument("--artifact", required=True, type=Path, help="reviewed directory or Pages artifact tar")
     parser.add_argument("--source-repo", required=True, help="GitHub owner/repository that built the artifact")
     parser.add_argument("--source-sha", required=True, help="full commit ID of the source build")
-    parser.add_argument("--run-id", required=True, type=int, help="successful source CI run ID")
+    parser.add_argument("--run-id", type=int, help="source CI run ID, when CI built the artifact")
     args = parser.parse_args()
     try:
         count = import_release(args.artifact, args.slug, args.source_repo, args.source_sha, args.run_id)

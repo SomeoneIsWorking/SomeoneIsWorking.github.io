@@ -3,7 +3,7 @@
 export interface WasmPublication {
   sourceRepository: string;
   sourceCommit: string;
-  sourceRunId: number;
+  sourceRunId?: number;
 }
 
 const publications: Record<string, WasmPublication> = {
