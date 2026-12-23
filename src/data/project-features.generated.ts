@@ -234,8 +234,7 @@ const featuresByProject = {
     },
     {
       sourceId: "S034",
-      label:
-        "The product asks the release service once per launch whether a newer version exists and reports the answer without ever claiming a check that did not run succeeded",
+      label: "A newer version is found, and one press in the menu installs it and starts it",
       state: "partial",
     },
     {
@@ -248,6 +247,12 @@ const featuresByProject = {
       label:
         "RecompLauncher sets the game up from the player's three disks, shows its options and keeps its saves",
       state: "partial",
+    },
+    {
+      sourceId: "S037",
+      label:
+        "What is known about the game (images, named addresses, notes, RE frontier) lives in the decomp `benefactor-decomp`, and the port takes the addresses from it",
+      state: "verified",
     },
   ],
   xmen2: [
@@ -520,6 +525,12 @@ const featuresByProject = {
     {
       sourceId: "S026",
       label: "A portable Windows x86-64 build runs the same native/JIT game",
+      state: "partial",
+    },
+    {
+      sourceId: "S027",
+      label:
+        "The port finds a newer version of itself, installs it and starts it, from its own menu",
       state: "partial",
     },
   ],
@@ -828,6 +839,12 @@ const featuresByProject = {
       sourceId: "S023",
       label: "Autosave on hub transitions and a leading Continue",
       state: "missing",
+    },
+    {
+      sourceId: "S024",
+      label:
+        "No screen talks about a memory card: saves are listed with their dates, and what they unlock opens without asking",
+      state: "verified",
     },
   ],
   gears1: [
