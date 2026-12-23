@@ -165,9 +165,9 @@ export const projects: Project[] = [
     languages: ["C", "C++", "Python", "SDL3", "RmlUi", "SDL GPU", "x86port JIT"],
     github: "https://github.com/SomeoneIsWorking/lf2-port",
     release: {
-      label: "v0.6.0",
+      label: "v0.6.1",
       platforms: "Windows · Linux · macOS · Android",
-      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.6.0",
+      url: "https://github.com/SomeoneIsWorking/lf2-port/releases/tag/v0.6.1",
     },
     liveUrl: "/lf2-port/",
     screenshots: [
